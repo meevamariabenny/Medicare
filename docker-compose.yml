@@ -1,0 +1,37 @@
+
+services:
+  backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: medicare-backend
+    restart: unless-stopped
+    env_file:
+      - ./server/.env
+    environment:
+      MONGO_URI: mongodb://medicare-mongodb:27017/medicare
+      CLIENT_URL: http://localhost:8080
+    ports:
+      - "127.0.0.1:5001:5000"
+    networks:
+      - medicare-net
+
+  frontend:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:5001
+    container_name: medicare-frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - backend
+    networks:
+      - medicare-net
+
+networks:
+  medicare-net:
+    external: true
+    name: medicare-net
