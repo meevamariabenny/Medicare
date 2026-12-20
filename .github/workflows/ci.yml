@@ -81,10 +81,10 @@ jobs:
           push: true
           tags: ghcr.io/meevamariabenny/medicare-frontend:latest
 
-  deploy:
+    deploy:
     name: Deploy MediCare to EC2
     needs: publish
-       if: false
+    if: false
     runs-on: ubuntu-latest
 
     steps:
