@@ -82,7 +82,7 @@ jobs:
   deploy:
     name: Deploy MediCare to EC2
     needs: publish
-    if: false
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
