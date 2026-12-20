@@ -1,302 +1,319 @@
 # MediCare — Smart Medicine & Healthcare Reminder System
 
-MediCare is a full-stack personal healthcare reminder application. It helps users organize medicine schedules, record reminder statuses (`taken`, `skipped`, or `missed`), and manage upcoming appointments.
+MediCare is a full-stack web application designed to help users manage their medicine reminders and healthcare appointments in one place. It provides a simple dashboard where users can organize medicine schedules, track reminder statuses, and manage appointments.
+
+The application is built using React, Node.js, Express.js, and MongoDB. It is containerized using Docker and deployed on AWS EC2 with an automated CI/CD pipeline using GitHub Actions.
 
 ## 1. Features
 
-### Authentication
+### User Authentication
 - User registration and login.
-- Secure password hashing using bcrypt.
+- Secure password hashing using bcryptjs.
 - JWT-based authentication.
-- Protected routes and user-specific data.
-- Logout and session restoration.
+- Protected routes for authenticated users.
+- User session restoration and logout functionality.
 
-### Medicine Reminders
-- Add, view, edit, and delete reminders.
+### Medicine Reminder Management
+- Add, view, edit, and delete medicine reminders.
+- Manage medicine names and schedule details.
 - Pause and resume reminders.
-- Store medicine names, schedule instructions, reminder times, and notes.
-- Record reminder status as taken, skipped, or missed.
-- Validate reminder dates.
-
-### Appointments
-- Add, view, edit, and delete appointments.
-- Track appointment status.
-- View upcoming appointments on the dashboard.
-
-### Dashboard and History
-- View upcoming reminders and appointments.
+- Track reminder statuses such as taken, skipped, and missed.
 - View reminder history.
-- Filter history by status.
-- Update and delete history records.
+
+### Appointment Management
+- Add and manage healthcare appointments.
+- Edit and delete appointments.
+- Update appointment statuses.
+- View appointment details.
+
+### Dashboard
+- View medicine reminders and appointments.
+- Access important information from a single dashboard.
+- Organize healthcare-related records.
+
+### User Data Security
+- Each user can access only their own records.
+- Authentication and authorization are implemented on the backend.
+- User data isolation has been tested using separate accounts.
 
 ## 2. Healthcare Safety Notice
 
-MediCare is a personal reminder and record-keeping tool only.
+MediCare is a personal medicine reminder and healthcare record-management application.
 
-- It does not diagnose conditions or interpret symptoms.
-- It does not prescribe medicines or recommend doses, frequencies, or treatment plans.
-- It does not advise users to start, stop, or change medication.
-- Users must enter schedule details based on instructions from a qualified healthcare professional or an existing prescription.
-- Use fictional sample data during development and demonstrations.
-- Do not store real patient data in development or demonstration environments.
+It does not provide medical diagnosis, prescribe medicines, recommend dosages, or replace professional medical advice.
 
-**Notification limitation:** The current application displays reminders inside the application. Automatic browser notifications have not been implemented.
+Users should follow instructions provided by qualified healthcare professionals.
 
 ## 3. Technology Stack
 
-| Component | Technology |
-|---|---|
-| Frontend | React, JavaScript, Vite |
-| Backend | Node.js, Express.js |
-| Database | MongoDB |
-| Database integration | Mongoose |
-| Authentication | JWT |
-| Password security | bcryptjs |
-| API communication | Built-in Fetch API |
-| Backend module system | CommonJS |
+### Frontend
+- React
+- Vite
+- JavaScript
+- HTML5
+- CSS3
+- React Router
+- Fetch API
+
+### Backend
+- Node.js
+- Express.js
+- JavaScript (CommonJS)
+- MongoDB
+- Mongoose
+- JSON Web Token (JWT)
+- bcryptjs
+- CORS
+- dotenv
+
+### Database
+- MongoDB Atlas
+
+### DevOps and Deployment
+- Git and GitHub
+- Docker
+- Docker Compose
+- GitHub Actions
+- GitHub Container Registry (GHCR)
+- AWS EC2
+- Linux Ubuntu
 
 ## 4. Project Structure
 
 ```text
-Medicare/
-├── ANTIGRAVITY (2).md
-├── README.md
-├── .env.example
+medicare/
 │
 ├── client/
+│   ├── Dockerfile
+│   ├── src/
+│   ├── public/
 │   ├── package.json
-│   ├── package-lock.json
-│   ├── vite.config.js
-│   ├── index.html
-│   ├── .env.example
-│   └── src/
-│       ├── main.jsx
-│       ├── App.jsx
-│       ├── index.css
-│       ├── context/
-│       │   └── AuthContext.jsx
-│       ├── components/
-│       │   ├── Navbar.jsx
-│       │   ├── ProtectedRoute.jsx
-│       │   ├── SafetyNotice.jsx
-│       │   ├── StatusMessage.jsx
-│       │   └── EmptyState.jsx
-│       ├── pages/
-│       │   ├── LoginPage.jsx
-│       │   ├── RegisterPage.jsx
-│       │   ├── DashboardPage.jsx
-│       │   ├── RemindersPage.jsx
-│       │   ├── HistoryPage.jsx
-│       │   └── AppointmentsPage.jsx
-│       └── services/
-│           └── api.js
+│   └── package-lock.json
 │
-└── server/
-    ├── package.json
-    ├── package-lock.json
-    ├── server.js
-    ├── config/
-    │   └── db.js
-    ├── controllers/
-    │   ├── authController.js
-    │   ├── reminderController.js
-    │   ├── reminderLogController.js
-    │   ├── appointmentController.js
-    │   └── dashboardController.js
-    ├── middleware/
-    │   ├── auth.js
-    │   ├── errorHandler.js
-    │   └── validate.js
-    ├── models/
-    │   ├── User.js
-    │   ├── MedicineReminder.js
-    │   ├── ReminderLog.js
-    │   └── Appointment.js
-    ├── routes/
-    │   ├── authRoutes.js
-    │   ├── reminderRoutes.js
-    │   ├── reminderLogRoutes.js
-    │   ├── appointmentRoutes.js
-    │   └── dashboardRoutes.js
-    └── utils/
-        ├── AppError.js
-        ├── asyncHandler.js
-        └── jwt.js
+├── server/
+│   ├── Dockerfile
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── package.json
+│   └── package-lock.json
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
+├── .env.example
+├── .gitignore
+├── docker-compose.yml
+└── README.md
 ```
 
 ## 5. Prerequisites
 
-Install the following:
+To run the application locally, the following tools are required:
 
 - Node.js
 - npm
-- MongoDB
-- Git (for version control)
+- MongoDB Atlas account or MongoDB database
+- Git
+- Docker Desktop (for containerized execution)
 
 ## 6. Environment Variables
 
-Create a `.env` file inside the `server/` folder.
+The backend uses environment variables for configuration.
 
-Configure these variables:
+Create a `.env` file inside the `server` directory.
 
-| Variable | Description |
-|---|---|
-| PORT | Backend port, normally 5000 |
-| CLIENT_URL | Frontend URL, normally http://localhost:5173 |
-| MONGO_URI | MongoDB connection string |
-| JWT_SECRET | Private secret used to sign authentication tokens |
-| JWT_EXPIRES_IN | Token expiration duration, normally 1d |
-
-Example local MongoDB URI:
+Example configuration:
 
 ```env
-MONGO_URI=mongodb://127.0.0.1:27017/medicare
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+CLIENT_URL=http://localhost:5173
 ```
 
-Generate a strong JWT secret locally. Never share or commit it.
+Do not upload actual database credentials or secret keys to GitHub.
 
-The frontend can use `VITE_API_URL` in `client/.env`:
-
-```env
-VITE_API_URL=http://localhost:5000
-```
-
-The application also has a default backend URL, so this frontend variable is optional for the local setup.
-
-**Important:** Never commit `.env` files, database credentials, JWT secrets, or other private information to GitHub.
+The `.env` file is excluded from version control using `.gitignore`.
 
 ## 7. Running the Application Locally
 
-Make sure MongoDB is running before starting the backend.
+### Step 1: Clone the repository
 
-Open two separate PowerShell terminals.
+```bash
+git clone https://github.com/meevamariabenny/Medicare.git
+cd Medicare
+```
 
-### Terminal 1: Start Backend
+### Step 2: Install backend dependencies
 
-```powershell
-cd "$HOME\OneDrive\Desktop\Medicare\server"
+```bash
+cd server
 npm install
+```
+
+Create and configure the backend `.env` file.
+
+### Step 3: Start the backend
+
+```bash
 npm run dev
 ```
 
-Expected backend address:
+The backend runs on:
 
-```text
-http://localhost:5000
+`http://localhost:5000`
+
+### Step 4: Install frontend dependencies
+
+Open another terminal:
+
+```bash
+cd client
+npm install
 ```
 
-### Terminal 2: Start Frontend
+### Step 5: Start the frontend
 
-```powershell
-cd "$HOME\OneDrive\Desktop\Medicare\client"
-npm install
+```bash
 npm run dev
 ```
 
-Open the frontend:
+The frontend runs on:
 
-```text
-http://localhost:5173/
-```
-
-Keep both terminals running while using the application.
+`http://localhost:5173`
 
 ## 8. API Endpoints
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/health` | Backend and database health |
-| POST | `/api/auth/register` | Register a user |
-| POST | `/api/auth/login` | Login |
-| GET | `/api/auth/me` | Get authenticated user |
-| GET | `/api/reminders` | View reminders |
-| POST | `/api/reminders` | Create reminder |
-| GET | `/api/reminders/:id` | View a reminder |
-| PUT | `/api/reminders/:id` | Update reminder |
-| PATCH | `/api/reminders/:id` | Update reminder status/details |
-| DELETE | `/api/reminders/:id` | Delete reminder |
-| GET | `/api/reminder-logs` | View reminder history |
-| POST | `/api/reminder-logs` | Record reminder status |
-| PUT | `/api/reminder-logs/:id` | Update history entry |
-| DELETE | `/api/reminder-logs/:id` | Delete history entry |
-| GET | `/api/appointments` | View appointments |
-| POST | `/api/appointments` | Create appointment |
-| GET | `/api/appointments/:id` | View an appointment |
-| PUT | `/api/appointments/:id` | Update appointment |
-| DELETE | `/api/appointments/:id` | Delete appointment |
-| GET | `/api/dashboard` | Get dashboard information |
+The backend provides REST API endpoints for authentication and healthcare record management.
 
-Private API endpoints require a valid JWT authentication token.
+Main API categories include:
+
+- Authentication — registration and login.
+- Medicine reminders — create, retrieve, update, and delete reminders.
+- Reminder status — manage taken, skipped, and missed statuses.
+- Appointments — create, retrieve, update, and delete appointments.
+- Dashboard — access user-related dashboard information.
+- Health check — verify backend and database connectivity.
+
+The API is available through the backend server under the `/api` route.
 
 ## 9. Testing and Verification
 
-### Backend health check
+The application was tested for the following functionality:
 
-Open:
-
-```text
-http://localhost:5000/api/health
-```
-
-Or run in PowerShell:
-
-```powershell
-Invoke-RestMethod -Uri "http://localhost:5000/api/health" -TimeoutSec 5
-```
-
-Expected response includes:
-
-```json
-{
-  "status": "ok",
-  "service": "medicare-api",
-  "database": "connected"
-}
-```
-
-### Frontend production build
-
-```powershell
-cd "$HOME\OneDrive\Desktop\Medicare\client"
-npm run build
-```
-
-### Verified functionality
-
-The development testing process includes:
-
-- Registration and login.
-- Logout and session restoration.
-- Medicine reminder management.
-- Appointment management.
-- Reminder history and status updates.
+- User registration and login.
 - Authentication and protected routes.
-- User data isolation.
-- Invalid and missing authentication tokens.
-- Form validation and error handling.
-- Frontend and backend integration.
+- Medicine reminder creation and management.
+- Reminder status updates.
+- Appointment creation and management.
+- Data persistence after logout and login.
+- User data isolation using separate user accounts.
+- Backend and database connectivity.
+- Frontend and backend Docker builds.
+- GitHub Actions workflow execution.
+- Deployment of updated application changes to AWS EC2.
 
 ## 10. Development Stages
 
-| Stage | Description | Status |
-|---|---|---|
-| Stage 1 | Project foundation | Completed |
-| Stage 2 | MongoDB and Mongoose integration | Completed |
-| Stage 3 | Backend models and APIs | Completed |
-| Stage 4 | Authentication and authorization | Completed |
-| Stage 5 | Frontend application | Completed |
-| Stage 6 | Integration and testing | In progress |
-| Stage 7 | Docker, GitHub, and CI/CD | Planned |
-| Stage 8 | AWS deployment using VPC and EC2 | Planned |
+The MediCare project was developed through the following stages:
 
-## 11. Future DevOps Work
+### Stage 1: Project Planning
+- Identified the purpose and requirements of the application.
+- Planned the frontend, backend, and database structure.
 
-The following tasks will be completed separately:
+### Stage 2: Frontend Development
+- Developed the user interface using React and Vite.
+- Implemented navigation, dashboard, authentication pages, medicine reminders, and appointment pages.
 
-- Git and GitHub version control.
-- Dockerfiles and Docker Compose.
-- Linux and container management.
-- GitHub Actions for CI/CD.
-- AWS VPC and EC2 deployment.
+### Stage 3: Backend Development
+- Developed REST APIs using Node.js and Express.js.
+- Implemented authentication, authorization, and application logic.
 
-These deployment configurations are not part of the current application implementation.
+### Stage 4: Database Integration
+- Integrated MongoDB Atlas using Mongoose.
+- Implemented data storage and user-specific records.
+
+### Stage 5: Application Testing
+- Tested authentication, medicine reminders, appointments, and data isolation.
+- Verified frontend and backend communication.
+
+### Stage 6: Docker Containerization
+- Created separate Dockerfiles for frontend and backend.
+- Configured Docker Compose for application services.
+- Built and tested Docker images.
+
+### Stage 7: CI/CD Pipeline Implementation
+- Created a GitHub repository.
+- Configured GitHub Actions for automated workflow execution.
+- Implemented application build, Docker image creation, and image publishing to GitHub Container Registry.
+
+### Stage 8: AWS Deployment
+- Deployed the application on an AWS EC2 instance.
+- Configured the application containers on the EC2 server.
+- Implemented automated deployment through GitHub Actions.
+- Verified the deployed application.
+
+## 11. DevOps Implementation
+
+The MediCare application includes a complete containerization and deployment workflow.
+
+### Docker
+- Created a Dockerfile for the frontend.
+- Created a Dockerfile for the backend.
+- Configured Docker Compose to manage application services.
+- Built and ran the application using Docker containers.
+
+### GitHub Repository
+- Maintained the project source code using Git.
+- Hosted the project in a public GitHub repository.
+- Used Git commits and pushes to track project changes.
+
+### GitHub Actions
+- Configured the workflow in `.github/workflows/ci.yml`.
+- Automated the application build process.
+- Built and published Docker images to GitHub Container Registry.
+- Configured deployment to AWS EC2 after successful workflow execution.
+
+### AWS EC2 Deployment
+- Deployed the MediCare application on an Ubuntu-based AWS EC2 instance.
+- Configured frontend and backend containers.
+- Connected the backend to MongoDB Atlas.
+- Verified the application using its public URL.
+
+### Automatic Deployment
+When changes are pushed to the main branch:
+
+1. GitHub Actions starts the workflow.
+2. The application build is executed.
+3. Docker images are created.
+4. Docker images are published to GitHub Container Registry.
+5. The EC2 deployment process pulls the updated images.
+6. The application containers are updated on the EC2 instance.
+
+This process reduces the need for manual deployment after every code change.
+
+## 12. Live Application
+
+**Live URL:**
+
+http://52.64.74.49:8080
+
+**GitHub Repository:**
+
+https://github.com/meevamariabenny/Medicare
+
+**CI/CD Workflow:**
+
+https://github.com/meevamariabenny/Medicare/actions
+
+## 13. Conclusion
+
+MediCare demonstrates the development and deployment of a full-stack healthcare reminder application using modern web technologies.
+
+The project also demonstrates practical DevOps concepts, including Docker containerization, GitHub version control, automated CI/CD pipelines, Docker image publishing, and AWS EC2 deployment.
+
+The completed application provides a platform for managing personal medicine reminders and healthcare appointments while demonstrating an automated application deployment workflow.
