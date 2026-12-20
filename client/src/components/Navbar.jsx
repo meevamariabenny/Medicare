@@ -18,7 +18,7 @@ export default function Navbar() {
             MediCare
           </Link>
           <span className="brand-tagline">
-            Smart Medicine &amp; Healthcare Reminder System
+          Smart Medicine &amp; Healthcare Reminder System | Auto Deployment Enabled
           </span>
         </div>
 
